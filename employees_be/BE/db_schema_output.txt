@@ -1,0 +1,110 @@
+=== DETAILED DATABASE SCHEMA INSPECTION ===
+Tables in database: ['positions', 'departments', 'account', 'roles', 'employees']
+
+=========================================
+Table: positions
+=========================================
+Columns:
+  - id: Type=UUID, Nullable=False, Default=gen_random_uuid()
+  - position_code: Type=VARCHAR(50), Nullable=False, Default=None
+  - position_name: Type=VARCHAR(100), Nullable=False, Default=None
+  - level: Type=VARCHAR(50), Nullable=False, Default=None
+  - description: Type=TEXT, Nullable=True, Default=None
+  - created_at: Type=TIMESTAMP, Nullable=True, Default=CURRENT_TIMESTAMP
+  - updated_at: Type=TIMESTAMP, Nullable=True, Default=CURRENT_TIMESTAMP
+
+Primary Key:
+  {'constrained_columns': ['id'], 'name': 'positions_pkey', 'comment': None}
+
+Foreign Keys:
+
+Indexes:
+  - Name: positions_position_code_key, Unique: True, Column Names: ['position_code']
+  - Name: positions_position_name_key, Unique: True, Column Names: ['position_name']
+
+=========================================
+Table: departments
+=========================================
+Columns:
+  - id: Type=UUID, Nullable=False, Default=None
+  - name: Type=VARCHAR(255), Nullable=False, Default=None
+  - code: Type=VARCHAR(255), Nullable=False, Default=None
+  - description: Type=TEXT, Nullable=True, Default=None
+  - created_at: Type=TIMESTAMP, Nullable=False, Default=now()
+  - updated_at: Type=TIMESTAMP, Nullable=False, Default=now()
+
+Primary Key:
+  {'constrained_columns': ['id'], 'name': 'Departments_pkey', 'comment': None}
+
+Foreign Keys:
+
+Indexes:
+  - Name: Departments_code_key, Unique: True, Column Names: ['code']
+  - Name: Departments_name_key, Unique: True, Column Names: ['name']
+
+=========================================
+Table: account
+=========================================
+Columns:
+  - id: Type=UUID, Nullable=False, Default=None
+  - email: Type=VARCHAR(255), Nullable=False, Default=None
+  - first_name: Type=VARCHAR(255), Nullable=False, Default=None
+  - last_name: Type=VARCHAR(255), Nullable=False, Default=None
+  - password_hash: Type=VARCHAR(255), Nullable=False, Default=None
+  - phone: Type=VARCHAR(255), Nullable=True, Default=None
+  - department_id: Type=UUID, Nullable=True, Default=None
+  - created_at: Type=TIMESTAMP, Nullable=False, Default=now()
+  - updated_at: Type=TIMESTAMP, Nullable=False, Default=now()
+  - uuid_role: Type=UUID, Nullable=True, Default=None
+  - role_name: Type=VARCHAR(50), Nullable=True, Default=None
+
+Primary Key:
+  {'constrained_columns': ['id'], 'name': 'Users_pkey', 'comment': None}
+
+Foreign Keys:
+  - Referred Table: departments, Referred Columns: ['id'], Constrained Columns: ['department_id']
+  - Referred Table: roles, Referred Columns: ['id'], Constrained Columns: ['uuid_role']
+
+Indexes:
+  - Name: Users_email_key, Unique: True, Column Names: ['email']
+
+=========================================
+Table: roles
+=========================================
+Columns:
+  - id: Type=UUID, Nullable=False, Default=gen_random_uuid()
+  - role_name: Type=VARCHAR(50), Nullable=False, Default=None
+  - created_at: Type=TIMESTAMP, Nullable=True, Default=CURRENT_TIMESTAMP
+  - updated_at: Type=TIMESTAMP, Nullable=True, Default=CURRENT_TIMESTAMP
+
+Primary Key:
+  {'constrained_columns': ['id'], 'name': 'roles_pkey', 'comment': None}
+
+Foreign Keys:
+
+Indexes:
+  - Name: roles_role_name_key, Unique: True, Column Names: ['role_name']
+
+=========================================
+Table: employees
+=========================================
+Columns:
+  - id: Type=UUID, Nullable=False, Default=gen_random_uuid()
+  - full_name: Type=VARCHAR(255), Nullable=False, Default=None
+  - date_of_birth: Type=DATE, Nullable=True, Default=None
+  - sex: Type=VARCHAR(20), Nullable=True, Default=None
+  - departments_id: Type=UUID, Nullable=False, Default=None
+  - position: Type=VARCHAR(100), Nullable=False, Default=None
+  - phone: Type=VARCHAR(20), Nullable=True, Default=None
+  - address: Type=TEXT, Nullable=True, Default=None
+  - citizen_identification_number: Type=VARCHAR(20), Nullable=False, Default=None
+  - email: Type=VARCHAR(255), Nullable=True, Default=None
+
+Primary Key:
+  {'constrained_columns': ['id'], 'name': 'employees_pkey', 'comment': None}
+
+Foreign Keys:
+  - Referred Table: departments, Referred Columns: ['id'], Constrained Columns: ['departments_id']
+
+Indexes:
+

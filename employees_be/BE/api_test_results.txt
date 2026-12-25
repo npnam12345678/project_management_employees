@@ -1,0 +1,37 @@
+=== API TEST SUITE RESULTS ===
+
+=== SUMMARY ===
+Total APIs Tested: 27
+Smoothly Working APIs: 27
+Failed/Incorrect APIs: 0
+
+=== SMOOTH APIS ===
+- Health Check: GET /health -> Status 200
+- Create Department (Permanent): POST /departments -> Status 201
+- Create Department (Temporary): POST /departments -> Status 201
+- List Departments: GET /departments -> Status 200
+- Get Department by ID: GET /departments/6a37d830-9535-4dca-b3d7-d36f08d58205 -> Status 200
+- Update Department: PUT /departments/6a37d830-9535-4dca-b3d7-d36f08d58205 -> Status 200
+- Create Account (Permanent): POST /accounts -> Status 201
+- Create Account (Temporary): POST /accounts -> Status 201
+- Login with Account: POST /api/auth/login -> Status 200
+- List Accounts: GET /accounts -> Status 200
+- Get Account by ID: GET /accounts/5cad8673-dc1e-4e45-8441-f5d2e1402b9d -> Status 200
+- Update Account: PUT /accounts/5cad8673-dc1e-4e45-8441-f5d2e1402b9d -> Status 200
+- Create Position (Permanent): POST /positions -> Status 201
+- Create Position (Temporary): POST /positions -> Status 201
+- List Positions: GET /positions -> Status 200
+- Get Position by ID: GET /positions/a9e6fbf9-d202-41b4-af80-6675c36ba4ae -> Status 200
+- Update Position: PUT /positions/a9e6fbf9-d202-41b4-af80-6675c36ba4ae -> Status 200
+- Create Employee (Permanent): POST /employees -> Status 201
+- Create Employee (Temporary): POST /employees -> Status 201
+- List Employees: GET /employees -> Status 200
+- Get Employee by ID: GET /employees/aeb9f858-50e2-4aa0-86c9-33a5ad389b87 -> Status 200
+- Get Employees in Department: GET /departments/6a37d830-9535-4dca-b3d7-d36f08d58205/employees -> Status 200
+- Update Employee: PUT /employees/aeb9f858-50e2-4aa0-86c9-33a5ad389b87 -> Status 200
+- Delete Employee: DELETE /employees/f794dac5-bc4d-48db-a0f9-cada9715dbf9 -> Status 204
+- Delete Position: DELETE /positions/7edee6db-1250-4f9d-9173-3e4deb513723 -> Status 204
+- Delete Account: DELETE /accounts/a36c57ea-452e-42f2-83da-93ea83c94604 -> Status 204
+- Delete Department: DELETE /departments/198747c5-f08e-455f-a3d6-a5773404040c -> Status 204
+
+=== FAILED APIS ===
