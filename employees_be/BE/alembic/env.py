@@ -15,6 +15,11 @@ load_dotenv()
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+import os
+
+database_url = os.getenv("DATABASE_URL")
+if database_url:
+    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 # Set the sqlalchemy.url with the DATABASE_URL from environment
 if not config.get_main_option("sqlalchemy.url"):
