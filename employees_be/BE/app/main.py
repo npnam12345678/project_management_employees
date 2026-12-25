@@ -20,7 +20,9 @@ app = FastAPI(title="Employees Management System", lifespan=lifespan)
 # Setup CORS for Frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://projectmanagementemployees-l2j3.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
